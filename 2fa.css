@@ -1,0 +1,299 @@
+/* RESET E CONFIGURACOES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif; 
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #0d1117; 
+    color: #fff;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        url('Dark-Background.png') no-repeat center center / cover, 
+        rgba(0, 0, 0, 0.7); /* Overlay PRETO */
+    backdrop-filter: blur(10px); /* DESFOQUE */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CONTAINER DE VERIFICACAO */
+.verification-container {
+    display: flex;
+    /* degrade do container: 0% 000F14 100% | 100% 410605 100% - igual figma */
+    background: linear-gradient(135deg, #000F14 0%, #410605 100%);
+    border-radius: 16px;
+    /* escurece um pouco */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    max-width: 1000px;
+    width: 90%;
+    min-height: 500px;
+    overflow: hidden; /* borda arredondada */
+    position: relative;
+    z-index: 10; /* fica acima do overlay */
+}
+
+/* FORMULARIO A ESQUERDA */
+.form-side {
+    flex: 1;
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    min-width: 400px; 
+}
+
+.back-link {
+    color: #ccc;
+    text-decoration: none;
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    font-size: 0.9em;
+    margin-bottom: 30px;
+    transition: color 0.3s;
+}
+
+.back-link:hover {
+    color: #fff;
+}
+
+.back-link i {
+    margin-right: 10px;
+    font-size: 0.7em;
+}
+
+.verification-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 350px;
+}
+
+.security-icon {
+    /* CADEADO EM CIMA */
+    width: 80px;
+    height: 80px;
+    margin-bottom: 20px;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0) 70%), 
+                url('Objects.png') no-repeat center center / contain;
+}
+
+.security-icon img {
+    
+    display: none; 
+}
+
+h1 {
+    font-size: 1.8em;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 0.8em;
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+/* CAMPOS DOS CODIGOS 2FA - 6 DIGITOS */
+.code-form {
+    width: 100%;
+}
+
+.code-inputs {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.code-input {
+    width: 45px;
+    height: 45px;
+    text-align: center;
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.4);
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    caret-color: #FF6600;
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+/* degrade da borda: FF6600, F0127A - igual figma */
+.code-input:focus {
+    /* animacao para degrade nas bordas */
+    box-shadow: 
+        0 0 0 2px #1e2531, /* borda interna */
+        0 0 0 4px #FF6600, /* borda externa de brilho */
+        inset 0 0 10px rgba(255, 102, 0, 0.3); /* brilho interno */
+    /* box-shadow para animacao nas bordas degrade */
+}
+
+
+/* REENVIAR CODIGO - 6 DIGITOS */
+.resend-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 40px;
+    font-size: 0.9em;
+    color: #aaa;
+}
+
+.resend-code-btn {
+    background: none;
+    border: none;
+    /* ESCRITA */
+    color: #FF6600;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 1em;
+    font-weight: 600;
+    position: relative;
+    transition: transform 0.3s ease-out, opacity 0.3s;
+}
+
+.resend-code-btn:hover {
+    /* LEVE ANIMACAO PARA SUBIR */
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+
+/* BOTAO CTA - VERIFICAR */
+.cta-button {
+    width: 100%;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    /* degrade CTA: 0% FF3000 100%, 100% FF7F0B 100% - igual figma */
+    background: linear-gradient(90deg, #FF3000 0%, #FF7F0B 100%);
+    box-shadow: 0 4px 15px rgba(255, 48, 0, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cta-button:hover {
+    /* aniamcao e mais brilho box-shadow */
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(255, 48, 0, 0.6);
+}
+
+/* FORMA GEOMETRICA - PARECIDO COM FIGMA (USER-DEFINED-SHAPE) */
+.decorative-shape {
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    z-index: 0;
+    /* degrade: 0% 0A151E 100%, 100% 2C5C84 100% - igual figma */
+    background: linear-gradient(135deg, #0A151E 0%, #2C5C84 100%);
+    opacity: 0.7; 
+}
+
+/* IMAGEM A DIREITA */
+.image-side {
+    flex: 1; /* ocupa 50% do container em telas grandes */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 16px;
+    min-width: 400px; 
+}
+
+.side-image-placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* vai cobrir toda a parte da direita */
+    filter: blur(2px) brightness(0.8); /* EFEITO DESFOQUE - igual figma */
+}
+
+
+/* RESPONSIVIDADE */
+
+/* tela de Notebook/Tablet grande (max-width: 900px) */
+@media (max-width: 900px) {
+    .verification-container {
+        flex-direction: column;
+        width: 90%;
+        max-width: 450px; 
+        min-height: auto;
+    }
+
+    .form-side {
+        padding: 40px 30px; 
+        min-width: unset;
+        width: 100%;
+    }
+
+    .image-side {
+        display: none; /* remove a coluna da imagem */
+    }
+
+    .background-overlay {
+        position: absolute; /* garante o scroll em telas */
+    }
+}
+
+/* tela de Celular/Tablet pequeno (max-width: 480px) */
+@media (max-width: 480px) {
+    .form-side {
+        padding: 30px 20px; 
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+
+    .code-inputs {
+        gap: 5px; 
+    }
+
+    .code-input {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2em;
+    }
+
+    .decorative-shape {
+        bottom: -50px;
+        left: -50px;
+        width: 80px;
+        height: 80px;
+        opacity: 0.5;
+    }
+}
+
